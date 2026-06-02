@@ -1,0 +1,6 @@
+domain,method,obs_level,accuracy,spread,n
+Blocks,JAR-filter,10,0.5,1.2,20
+Blocks,JAR-filter,30,0.6,1.2,20
+Blocks,JAR-filter,50,0.7,1.1,20
+Blocks,JAR-filter,70,0.75,1.15,20
+Blocks,JAR-filter,100,1.0,1.25,20

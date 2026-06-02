@@ -1,0 +1,10 @@
+,Domain,Recogniser,Accuracy,Spread,Runtime (ms)
+0,Grid (Open),Landmark-huniq,55.8%,1.01,0.628
+1,Grid (Open),Landmark-hgc,68.4%,1.04,0.658
+2,Grid (Open),GRAQL-maxutil,80.4%,1.40,0.056
+3,Grid (Maze),Landmark-huniq,74.0%,1.10,0.993
+4,Grid (Maze),Landmark-hgc,75.3%,1.11,0.589
+5,Grid (Maze),GRAQL-maxutil,86.0%,1.55,0.037
+6,Blocks World,Landmark-huniq,61.3%,1.00,1.309
+7,Blocks World,Landmark-hgc,61.3%,1.00,0.834
+8,Blocks World,GRAQL-maxutil,100.0%,1.80,0.071

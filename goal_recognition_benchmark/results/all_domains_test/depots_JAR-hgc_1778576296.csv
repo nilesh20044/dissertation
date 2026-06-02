@@ -1,0 +1,6 @@
+domain,method,obs_level,accuracy,spread,n
+depots,JAR-hgc,10,0.0,1.2,5
+depots,JAR-hgc,30,0.4,1.0,5
+depots,JAR-hgc,50,0.8,1.0,5
+depots,JAR-hgc,70,1.0,1.0,5
+depots,JAR-hgc,100,1.0,1.2,5

@@ -1,0 +1,6 @@
+domain,method,obs_level,accuracy,spread,n
+Blocks,JAR-huniq,10,0.309,1.04,246
+Blocks,JAR-huniq,30,0.512,1.07,246
+Blocks,JAR-huniq,50,0.561,1.09,246
+Blocks,JAR-huniq,70,0.772,1.15,246
+Blocks,JAR-huniq,100,1.0,1.35,92

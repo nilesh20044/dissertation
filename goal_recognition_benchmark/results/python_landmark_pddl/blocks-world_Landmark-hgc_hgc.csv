@@ -1,0 +1,6 @@
+method,domain,obs_level,accuracy,spread,n
+Landmark-hgc,blocks-world,10,0.3,1.2,20
+Landmark-hgc,blocks-world,30,0.6,1.2,20
+Landmark-hgc,blocks-world,50,0.6,1.1,20
+Landmark-hgc,blocks-world,70,0.65,1.2,20
+Landmark-hgc,blocks-world,100,0.95,1.25,20

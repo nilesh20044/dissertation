@@ -1,0 +1,6 @@
+domain,method,obs_level,accuracy,spread,n
+sokoban,JAR-hgc,10,0.8,3.4,5
+sokoban,JAR-hgc,30,0.8,1.6,5
+sokoban,JAR-hgc,50,0.8,2.0,5
+sokoban,JAR-hgc,70,0.8,1.4,5
+sokoban,JAR-hgc,100,1.0,1.0,5

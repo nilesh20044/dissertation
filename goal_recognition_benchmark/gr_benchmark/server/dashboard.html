@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GR Benchmark</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #080c10;
+  --surface: #0d1117;
+  --card:    #111820;
+  --border:  #1e2a38;
+  --accent:  #00d4aa;
+  --accent2: #0088ff;
+  --warn:    #ff6b35;
+  --text:    #c9d1d9;
+  --muted:   #4a5568;
+  --success: #3fb950;
+  --mono:    'IBM Plex Mono', monospace;
+  --sans:    'IBM Plex Sans', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.25;pointer-events:none;z-index:0;}
+.container{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 24px;}
+header{border-bottom:1px solid var(--border);padding:16px 0;background:rgba(8,12,16,.95);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:var(--mono);font-size:12px;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;}
+.logo span{color:var(--muted);}
+.api-status{font-family:var(--mono);font-size:11px;color:var(--muted);}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 8px var(--success);margin-right:6px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+main{display:grid;grid-template-columns:380px 1fr;gap:24px;padding:24px 0 60px;}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.ph{padding:12px 18px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.ph::before{content:'';display:inline-block;width:3px;height:12px;background:var(--accent);border-radius:2px;}
+.pb{padding:18px;}
+.field{margin-bottom:16px;}
+label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+select,input[type=text],input[type=number]{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:5px;outline:none;transition:border-color .2s;appearance:none;}
+select:focus,input:focus{border-color:var(--accent);}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a5568' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer;}
+.btn-run{width:100%;background:var(--accent);color:#000;border:none;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:12px;border-radius:5px;cursor:pointer;transition:all .2s;margin-top:4px;}
+.btn-run:hover{background:#00ffcc;transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,212,170,.3);}
+.btn-run:disabled{background:var(--muted);color:var(--border);cursor:not-allowed;transform:none;box-shadow:none;}
+.divider{border:none;border-top:1px solid var(--border);margin:14px 0;}
+.right-col{display:flex;flex-direction:column;gap:18px;}
+.job-list{display:flex;flex-direction:column;gap:7px;max-height:190px;overflow-y:auto;}
+.job-item{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:9px 13px;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:11px;transition:border-color .2s;cursor:pointer;}
+.job-item:hover{border-color:var(--accent);}
+.job-item.done{border-left:3px solid var(--success);}
+.job-item.running{border-left:3px solid var(--accent2);}
+.job-item.error{border-left:3px solid var(--warn);}
+.badge{font-size:9px;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:.1em;}
+.badge.done{background:rgba(63,185,80,.15);color:var(--success);}
+.badge.running{background:rgba(0,136,255,.15);color:var(--accent2);}
+.badge.queued{background:rgba(255,107,53,.1);color:var(--warn);}
+.badge.error{background:rgba(255,107,53,.2);color:var(--warn);}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:13px;}
+.stat-label{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.stat-val{font-family:var(--mono);font-size:22px;font-weight:600;}
+.green{color:var(--success)}.blue{color:var(--accent2)}.teal{color:var(--accent)}.orange{color:var(--warn)}
+.bar-chart{display:flex;flex-direction:column;gap:7px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-label{font-family:var(--mono);font-size:11px;color:var(--muted);width:44px;text-align:right;flex-shrink:0;}
+.bar-track{flex:1;height:20px;background:var(--card);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1);position:relative;}
+.bar-fill::after{content:attr(data-val);position:absolute;right:7px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;color:#000;font-weight:600;}
+.bar-fill.acc{background:linear-gradient(90deg,#00b890,var(--accent));}
+.bar-fill.mid{background:linear-gradient(90deg,#0066cc,var(--accent2));}
+.bar-fill.low{background:linear-gradient(90deg,#cc4400,var(--warn));}
+.results-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:4px;}
+.obs-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:13px 8px;text-align:center;}
+.obs-label{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:7px;}
+.obs-acc{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1;}
+.obs-n{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:3px;}
+.empty{text-align:center;padding:36px 20px;color:var(--muted);font-family:var(--mono);font-size:12px;line-height:2;}
+.empty-icon{font-size:28px;margin-bottom:10px;opacity:.4;}
+.log{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:10px 13px;font-family:var(--mono);font-size:11px;color:var(--muted);max-height:110px;overflow-y:auto;line-height:1.8;}
+.log .ts{color:var(--border)}.log .info{color:var(--accent)}.log .err{color:var(--warn)}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--card);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.compare-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px;}
+.compare-table th{text-align:left;color:var(--muted);font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:9px;padding:7px 10px;border-bottom:1px solid var(--border);}
+.compare-table td{padding:7px 10px;border-bottom:1px solid rgba(30,42,56,.5);}
+.compare-table tr:last-child td{border-bottom:none;}
+.compare-table tr:hover td{background:rgba(255,255,255,.02);}
+.acc-high{color:var(--success);font-weight:600}.acc-mid{color:var(--accent)}.acc-low{color:var(--warn)}
+/* JAR config section */
+.jar-section{background:rgba(0,212,170,.04);border:1px solid rgba(0,212,170,.2);border-radius:6px;padding:13px;margin-bottom:14px;}
+.jar-section-label{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+/* Domain grid */
+.domain-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:220px;overflow-y:auto;}
+.dom-item{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:6px 9px;cursor:pointer;transition:border-color .15s;}
+.dom-item:hover{border-color:var(--accent);}
+.dom-item input[type=checkbox]{accent-color:var(--accent);width:12px;height:12px;flex-shrink:0;}
+.dom-item span{font-family:var(--mono);font-size:10px;color:var(--text);}
+/* Check rows */
+.check-row{display:flex;flex-direction:column;gap:5px;}
+.check-item{display:flex;align-items:center;gap:9px;cursor:pointer;}
+.check-item input[type=checkbox]{width:14px;height:14px;accent-color:var(--accent);cursor:pointer;}
+.check-item span{font-family:var(--mono);font-size:12px;}
+/* Section toggle */
+.section-toggle{font-family:var(--mono);font-size:9px;float:right;color:var(--accent);cursor:pointer;letter-spacing:.05em;}
+/* p1 table */
+.p1-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px;}
+.p1-table th{text-align:right;padding:5px 8px;color:var(--muted);font-weight:400;font-size:9px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.p1-table th:first-child{text-align:left;}
+.p1-table td{padding:6px 8px;text-align:right;border-bottom:1px solid rgba(30,42,56,.4);}
+.p1-table td:first-child{text-align:left;color:var(--text);}
+.p1-table tr:last-child td{border-bottom:none;}
+.p1-table tr:hover td{background:rgba(255,255,255,.02);}
+.hi{color:var(--success);font-weight:600}.md{color:var(--accent)}.lo{color:var(--warn)}
+.tab-btn{background:transparent;border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:4px;cursor:pointer;transition:all .2s;}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent);}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:600;}
+.progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:7px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:2px;transition:width .5s;}
+/* Viz panel */
+.viz-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.viz-tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--border);overflow-x:auto;flex-wrap:nowrap;}
+.vt{background:transparent;border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:3px;cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0;}
+.vt:hover{border-color:var(--accent);color:var(--accent);}
+.vt.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:600;}
+.viz-canvas-wrap{position:relative;padding:18px;}
+.viz-dl{position:absolute;top:12px;right:14px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:3px;cursor:pointer;transition:all .2s;}
+.viz-dl:hover{border-color:var(--accent);color:var(--accent);}
+#vizCanvas{width:100%;border-radius:4px;display:block;}
+.viz-empty{text-align:center;padding:60px 20px;color:var(--muted);font-family:var(--mono);font-size:11px;}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo">GR<span>/</span>Benchmark <span>// Pereira 2020 · Amado 2022</span></div>
+      <div class="api-status">
+        <span class="status-dot" id="apiDot"></span>
+        <span id="apiStatusText">connecting...</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+<main>
+
+<!-- ── LEFT: Unified config ──────────────────────────────────────────────── -->
+<div>
+  <div class="panel">
+    <div class="ph">Experiment</div>
+    <div class="pb">
+
+      <!-- Recogniser family -->
+      <div class="field">
+        <label>Recogniser</label>
+        <select id="recSel" onchange="onRecogniserChange()">
+          <optgroup label="── Landmark (Paper 1) ──">
+            <option value="Landmark-JAR">Landmark-JAR  (original Java RPG)</option>
+            <option value="Landmark-Python">Landmark-Python  (BFS or RPG)</option>
+          </optgroup>
+          <optgroup label="── GRAQL (Paper 2) ──">
+            <option value="GRAQL-KL">GRAQL-KL  — KL Divergence</option>
+            <option value="GRAQL-maxutil">GRAQL-maxutil  — Max Utility</option>
+            <option value="GRAQL-DivPoint">GRAQL-DivPoint  — Divergence Point</option>
+          </optgroup>
+          <optgroup label="── Future ──">
+            <option value="Random">Random Baseline</option>
+            <!-- GRAQL-original and DRACO can be added here -->
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- JAR mode (shown when Landmark-JAR selected) -->
+      <div class="field" id="jarModeRow" style="display:none">
+        <label>JAR Mode</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <label class="check-item"><input type="checkbox" name="jarMode" value="hgc" checked><span>hgc</span></label>
+          <label class="check-item"><input type="checkbox" name="jarMode" value="huniq" checked><span>huniq</span></label>
+          <label class="check-item"><input type="checkbox" name="jarMode" value="filter" checked><span>filter</span></label>
+        </div>
+      </div>
+
+      <!-- Python Landmark mode (shown when Landmark-Python selected) -->
+      <div class="field" id="pyModeRow" style="display:none">
+        <label>Python Mode</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <label class="check-item"><input type="checkbox" name="pyMode" value="hgc" checked><span>hgc</span></label>
+          <label class="check-item"><input type="checkbox" name="pyMode" value="huniq" checked><span>huniq</span></label>
+          <label class="check-item"><input type="checkbox" name="pyMode" value="filter" checked><span>filter</span></label>
+        </div>
+      </div>
+
+      <!-- Python Landmark extractor (shown when Landmark-Python selected) -->
+      <div class="field" id="extractorRow" style="display:none">
+        <label>Extractor</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <label class="check-item"><input type="checkbox" name="extractor" value="BFS" checked><span>BFS</span></label>
+          <label class="check-item"><input type="checkbox" name="extractor" value="RPG" checked><span>RPG</span></label>
+        </div>
+      </div>
+
+      <!-- JAR config — shown when JAR recogniser selected -->
+      <div id="jarSection" class="jar-section" style="display:none">
+        <div class="jar-section-label">⬡ JAR Configuration</div>
+        <div class="field" style="margin-bottom:10px">
+          <label>JAR Path</label>
+          <input type="text" id="jarPath" value="goalrecognizer1.2.jar">
+        </div>
+        <div class="field" style="margin:0">
+          <label>PDDL Dataset Path</label>
+          <input type="text" id="pddlDataset" value="graql_aaai/goal-plan-recognition-dataset">
+        </div>
+      </div>
+
+      <!-- Domain / Environment -->
+      <div class="field">
+        <label>
+          Domain / Environment
+          <span class="section-toggle" onclick="toggleAllDomains(true)">all</span>
+          <span class="section-toggle" style="color:var(--muted);margin-right:6px" onclick="toggleAllDomains(false)">none</span>
+        </label>
+        <div class="domain-grid" id="domainGrid">
+          <!-- Tabular -->
+          <label class="dom-item"><input type="checkbox" name="domain" value="FourRooms" checked><span>FourRooms</span></label>
+          <label class="dom-item"><input type="checkbox" name="domain" value="GridOpen" checked><span>GridOpen</span></label>
+          <label class="dom-item"><input type="checkbox" name="domain" value="GridMaze"><span>GridMaze</span></label>
+          <label class="dom-item"><input type="checkbox" name="domain" value="BlocksWorld"><span>BlocksWorld</span></label>
+          <label class="dom-item"><input type="checkbox" name="domain" value="Hanoi"><span>Hanoi</span></label>
+          <label class="dom-item"><input type="checkbox" name="domain" value="Blocks"><span>Blocks (PDDLGym)</span></label>
+          <!-- Pereira PDDL -->
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="blocks-world"><span>blocks-world</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="easy-ipc-grid"><span>easy-ipc-grid</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="logistics"><span>logistics</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="depots"><span>depots</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="driverlog"><span>driverlog</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="ferry"><span>ferry</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="kitchen"><span>kitchen</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="campus"><span>campus</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="zeno-travel"><span>zeno-travel</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="rovers"><span>rovers</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="satellite"><span>satellite</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="miconic"><span>miconic</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="dwr"><span>dwr</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="sokoban"><span>sokoban</span></label>
+          <label class="dom-item pddl-domain"><input type="checkbox" name="domain" value="intrusion-detection"><span>intrusion-detection</span></label>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Obs levels -->
+      <div class="field">
+        <label>Observability Levels</label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <label class="check-item"><input type="checkbox" name="obs" value="0.1" checked><span>10%</span></label>
+          <label class="check-item"><input type="checkbox" name="obs" value="0.3" checked><span>30%</span></label>
+          <label class="check-item"><input type="checkbox" name="obs" value="0.5" checked><span>50%</span></label>
+          <label class="check-item"><input type="checkbox" name="obs" value="0.7" checked><span>70%</span></label>
+          <label class="check-item"><input type="checkbox" name="obs" value="1.0" checked><span>100%</span></label>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field" style="margin:0">
+          <label>Problems / Level</label>
+          <input type="number" id="nproblems" value="20" min="1" max="246">
+        </div>
+        <div class="field" style="margin:0">
+          <label>Threshold θ</label>
+          <input type="number" id="threshold" value="0.0" min="0" max="0.5" step="0.1">
+        </div>
+      </div>
+
+      <!-- Episodes (GRAQL only) -->
+      <div class="field" id="episodesRow" style="display:none;margin-top:14px">
+        <label>Training Episodes (GRAQL)</label>
+        <input type="number" id="episodes" value="500" min="50" max="10000">
+      </div>
+
+      <!-- Noise -->
+      <div class="field" style="margin-top:14px">
+        <label>Noise Rate</label>
+        <select id="noiseSel">
+          <option value="0.0">0.0 — No noise</option>
+          <option value="0.1">0.1 — 10% noise</option>
+          <option value="0.2">0.2 — 20% noise</option>
+        </select>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+        <button class="btn-run" style="background:var(--card);color:var(--accent);border:1px solid var(--accent)"
+                onclick="addToBenchmark()">+ Add to Queue</button>
+        <button class="btn-run" id="runBtn" onclick="runBenchmark()">▶ Run All</button>
+      </div>
+
+      <!-- Benchmark queue -->
+      <div style="margin-top:14px" id="queueSection" style="display:none">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px">
+          Queue <span id="queueCount" style="color:var(--accent)">0</span>
+          <span style="float:right;cursor:pointer;color:var(--muted)" onclick="clearQueue()">clear</span>
+        </div>
+        <div id="queueList" style="display:flex;flex-direction:column;gap:5px;max-height:180px;overflow-y:auto"></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div class="log" id="logBox">
+          <span class="ts">[--:--]</span> <span class="info">Ready.</span> Configure and run.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── RIGHT: Viz + Jobs + Results ──────────────────────────────────────── -->
+<div class="right-col">
+
+  <!-- Jobs -->
+  <div class="panel">
+    <div class="ph">Jobs</div>
+    <div class="pb" style="padding:13px 15px">
+      <div class="job-list" id="jobList">
+        <div class="empty"><div class="empty-icon">◻</div>No jobs yet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results panel with built-in visualisation -->
+  <div class="panel" id="singleResults" style="display:none">
+    <div class="ph" style="justify-content:space-between;flex-wrap:wrap;gap:6px">
+      <span id="resultsTitle">Results</span>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
+        <button class="vt active" id="vt-summary" onclick="setVizTab('summary')">Summary</button>
+        <button class="vt" id="vt-line"    onclick="setVizTab('line')">Acc vs Obs</button>
+        <button class="vt" id="vt-spread"  onclick="setVizTab('spread')">Spread</button>
+        <button class="vt" id="vt-compare" onclick="setVizTab('compare')">Compare</button>
+        <button class="vt" id="vt-heatmap" onclick="setVizTab('heatmap')">Heatmap</button>
+        <button class="vt" id="vt-radar"   onclick="setVizTab('radar')">Radar</button>
+        <button class="vt" onclick="downloadViz()"
+          style="color:var(--accent);border-color:rgba(0,212,170,.4);margin-left:2px">⬇ PNG</button>
+      </div>
+    </div>
+    <div class="pb">
+      <!-- Always-visible stat cards -->
+      <div class="stats-row" id="statsRow"></div>
+
+      <!-- Summary tab (default) -->
+      <div id="tab-summary" style="margin-top:16px">
+        <div class="bar-chart" id="barChart" style="margin-bottom:16px"></div>
+        <div class="results-grid" id="obsCards"></div>
+      </div>
+
+      <!-- Canvas tabs (line/spread/compare/heatmap/radar) -->
+      <div id="tab-canvas" style="display:none;margin-top:14px;position:relative">
+        <div id="vizHint" style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-bottom:8px;letter-spacing:.08em"></div>
+        <div style="background:var(--card);border-radius:6px;overflow:hidden">
+          <canvas id="vizCanvas" style="width:100%;display:block"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results: multi-domain (Paper 1 style) -->
+  <div class="panel" id="multiResults" style="display:none">
+    <div class="ph" style="justify-content:space-between">
+      <span>Results — All Domains</span>
+      <div style="display:flex;gap:6px" id="modeTabs"></div>
+    </div>
+    <div class="pb">
+      <div style="overflow-x:auto">
+        <table class="p1-table">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>10%</th><th>30%</th><th>50%</th><th>70%</th><th>100%</th>
+              <th>Mean</th><th>AvgS</th>
+            </tr>
+          </thead>
+          <tbody id="multiTableBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:18px">
+        <div class="bar-chart" id="multiBarChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comparison (accumulates across jobs) -->
+  <div class="panel" id="comparePanel" style="display:none">
+    <div class="ph" style="justify-content:space-between">
+      <span>Comparison</span>
+      <span style="font-family:var(--mono);font-size:9px;color:var(--muted);cursor:pointer" onclick="clearCompare()">clear</span>
+    </div>
+    <div class="pb" style="padding:13px 15px">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Recogniser</th><th>Domain</th>
+            <th>10%</th><th>30%</th><th>50%</th><th>70%</th><th>100%</th>
+            <th>Mean</th><th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</main>
+</div>
+
+<script>
+const API = 'http://localhost:8000';
+
+// All 15 Pereira PDDL domains
+const PDDL_DOMAINS = new Set([
+  'blocks-world','easy-ipc-grid','logistics','depots','driverlog',
+  'ferry','kitchen','campus','zeno-travel','rovers','satellite',
+  'miconic','dwr','sokoban','intrusion-detection'
+]);
+
+let jobs        = {};
+let compareData = {};
+let pollTimer   = null;
+let p1ActiveMode= 'hgc';
+
+// ── API health ────────────────────────────────────────────────────────────────
+async function checkAPI() {
+  try {
+    const r = await fetch(`${API}/health`);
+    const d = await r.json();
+    document.getElementById('apiDot').style.cssText = 'background:var(--success);box-shadow:0 0 8px var(--success)';
+    document.getElementById('apiStatusText').textContent =
+      `API online · ${d.jobs_total ?? 0} jobs`;
+  } catch {
+    document.getElementById('apiDot').style.cssText = 'background:var(--warn);box-shadow:0 0 8px var(--warn)';
+    document.getElementById('apiStatusText').textContent = 'API offline — run: gr-benchmark serve --port 8000';
+  }
+}
+setInterval(checkAPI, 5000);
+checkAPI();
+
+// ── Recogniser change ─────────────────────────────────────────────────────────
+function onRecogniserChange() {
+  const rec     = document.getElementById('recSel').value;
+  const isJAR   = rec === 'Landmark-JAR';
+  const isLM    = rec.startsWith('Landmark') && !isJAR;
+  const isGRAQL = rec.startsWith('GRAQL');
+
+  const isPY = rec === 'Landmark-Python';
+  document.getElementById('jarSection').style.display   = isJAR   ? 'block' : 'none';
+  document.getElementById('jarModeRow').style.display   = isJAR   ? 'block' : 'none';
+  document.getElementById('pyModeRow').style.display    = isPY    ? 'block' : 'none';
+  document.getElementById('extractorRow').style.display = isPY    ? 'block' : 'none';
+  document.getElementById('episodesRow').style.display  = isGRAQL ? 'block' : 'none';
+
+  // For JAR: highlight PDDL domains, grey tabular
+  document.querySelectorAll('.dom-item').forEach(el => {
+    const val    = el.querySelector('input').value;
+    const isPDDL = PDDL_DOMAINS.has(val);
+    // JAR: only PDDL domains; Python: all; GRAQL: all
+    el.style.opacity = isJAR ? (isPDDL ? '1' : '0.35') : '1';
+  });
+}
+onRecogniserChange();
+
+// ── Domain helpers ────────────────────────────────────────────────────────────
+function toggleAllDomains(v) {
+  document.querySelectorAll('[name=domain]').forEach(c => {
+    const isPDDL = PDDL_DOMAINS.has(c.value);
+    const rec    = document.getElementById('recSel').value;
+    if (rec.includes('JAR') && !isPDDL) return; // JAR: only toggle PDDL
+    c.checked = v;
+  });
+}
+
+// ── Log ───────────────────────────────────────────────────────────────────────
+function log(msg, type='') {
+  const box = document.getElementById('logBox');
+  const t   = new Date().toTimeString().slice(0,8);
+  box.innerHTML += `\n<span class="ts">[${t}]</span> <span class="${type}">${msg}</span>`;
+  box.scrollTop  = box.scrollHeight;
+}
+
+// ── Submit experiment ─────────────────────────────────────────────────────────
+// ── Benchmark queue ───────────────────────────────────────────────────────────
+let benchmarkQueue = [];
+
+function getBenchmarkConfig() {
+  const rec    = document.getElementById('recSel').value;
+  const isJAR  = rec === 'Landmark-JAR';
+  const isPY   = rec === 'Landmark-Python';
+  const isGRAQL = rec.startsWith('GRAQL');
+
+  const domains  = [...document.querySelectorAll('[name=domain]:checked')].map(c=>c.value);
+  const obs      = [...document.querySelectorAll('[name=obs]:checked')].map(c=>c.value).join(',');
+  if (!domains.length) { log('Select at least one domain','err'); return null; }
+  if (!obs)            { log('Select at least one obs level','err'); return null; }
+
+  let jobSpecs = [];
+  if (isJAR) {
+    const jarModes = [...document.querySelectorAll('[name=jarMode]:checked')].map(c=>c.value);
+    if (!jarModes.length) { log('Select at least one JAR mode','err'); return null; }
+    jarModes.forEach(m => jobSpecs.push({ recName:`Landmark-${m}-JAR`, extractor:'RPG' }));
+  } else if (isPY) {
+    const pyModes = [...document.querySelectorAll('[name=pyMode]:checked')].map(c=>c.value);
+    const pyExts  = [...document.querySelectorAll('[name=extractor]:checked')].map(c=>c.value);
+    if (!pyModes.length) { log('Select at least one Python mode','err'); return null; }
+    if (!pyExts.length)  { log('Select at least one extractor','err'); return null; }
+    pyModes.forEach(m => pyExts.forEach(e => jobSpecs.push({ recName:`Landmark-${m}`, extractor:e })));
+  } else {
+    jobSpecs = [{ recName: rec, extractor:'BFS' }];
+  }
+
+  return {
+    label:       buildLabel(rec, isJAR, isPY),
+    domains,
+    obs,
+    jobSpecs,
+    n_problems:  parseInt(document.getElementById('nproblems').value),
+    threshold:   parseFloat(document.getElementById('threshold').value||0),
+    episodes:    parseInt(document.getElementById('episodes').value||500),
+    noise:       document.getElementById('noiseSel').value,
+    jar_path:    isJAR ? document.getElementById('jarPath').value : '',
+    pddl_dataset:(isJAR||isPY) ? document.getElementById('pddlDataset')?.value||'' : '',
+  };
+}
+
+function buildLabel(rec, isJAR, isPY) {
+  if (isJAR) {
+    const modes = [...document.querySelectorAll('[name=jarMode]:checked')].map(c=>c.value).join('+');
+    return `JAR [${modes}]`;
+  }
+  if (isPY) {
+    const modes = [...document.querySelectorAll('[name=pyMode]:checked')].map(c=>c.value).join('+');
+    const exts  = [...document.querySelectorAll('[name=extractor]:checked')].map(c=>c.value).join('+');
+    return `Python [${modes}] ${exts}`;
+  }
+  return rec;
+}
+
+function addToBenchmark() {
+  const cfg = getBenchmarkConfig();
+  if (!cfg) return;
+  cfg.id = Date.now();
+  benchmarkQueue.push(cfg);
+  renderQueue();
+  log(`Added: ${cfg.label} on ${cfg.domains.length} domain(s)`, 'info');
+}
+
+function removeFromQueue(id) {
+  benchmarkQueue = benchmarkQueue.filter(c => c.id !== id);
+  renderQueue();
+}
+
+function clearQueue() {
+  benchmarkQueue = [];
+  renderQueue();
+}
+
+function renderQueue() {
+  const el    = document.getElementById('queueList');
+  const count = document.getElementById('queueCount');
+  const sec   = document.getElementById('queueSection');
+  count.textContent = benchmarkQueue.length;
+  sec.style.display = benchmarkQueue.length ? 'block' : 'none';
+  if (!benchmarkQueue.length) { el.innerHTML = ''; return; }
+  el.innerHTML = benchmarkQueue.map(cfg => `
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:4px;
+                padding:8px 11px;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text)">${cfg.label}</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:2px">
+          ${cfg.domains.length} domain(s) · n=${cfg.n_problems} · θ=${cfg.threshold}
+        </div>
+      </div>
+      <span style="cursor:pointer;color:var(--muted);font-size:16px;padding:0 4px"
+            onclick="removeFromQueue(${cfg.id})">×</span>
+    </div>
+  `).join('');
+}
+
+async function runBenchmark() {
+  // If nothing in queue, add current config first
+  if (!benchmarkQueue.length) {
+    addToBenchmark();
+    if (!benchmarkQueue.length) return;
+  }
+
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Running...';
+
+  let total = 0;
+  for (const cfg of benchmarkQueue) {
+    for (const domain of cfg.domains) {
+      for (const { recName, extractor } of cfg.jobSpecs) {
+        const body = {
+          env:          domain,
+          recogniser:   recName,
+          extractor,
+          episodes:     cfg.episodes,
+          n_problems:   cfg.n_problems,
+          obs:          cfg.obs,
+          noise:        cfg.noise,
+          threshold:    cfg.threshold,
+          jar_path:     cfg.jar_path,
+          pddl_dataset: cfg.pddl_dataset,
+        };
+        try {
+          const r = await fetch(`${API}/run`, {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify(body),
+          });
+          const d = await r.json();
+          if (!d.job_id) {
+            const detail = Array.isArray(d.detail)
+              ? d.detail.map(e=>e.msg||e).join('; ')
+              : (d.detail || JSON.stringify(d));
+            log(`❌ ${recName} on ${domain}: ${detail}`, 'err');
+            continue;
+          }
+          jobs[d.job_id] = { ...body, job_id:d.job_id, status:'queued', created:Date.now() };
+          log(`${recName}/${extractor} on ${domain} → ${d.job_id}`, 'info');
+          total++;
+        } catch(e) {
+          log(`${recName} on ${domain}: ${e.message}`, 'err');
+        }
+      }
+    }
+  }
+
+  log(`${total} jobs submitted`, 'info');
+  renderJobs();
+  startPolling();
+  btn.disabled = false;
+  btn.textContent = '▶ Run All';
+}
+
+async function submitExperiment() { runBenchmark(); }
+
+// submitExperiment → redirects to runBenchmark (defined above)
+
+// ── Polling ───────────────────────────────────────────────────────────────────
+function startPolling() {
+  if (pollTimer) return;
+  pollTimer = setInterval(pollJobs, 2500);
+}
+
+async function pollJobs() {
+  const pending = Object.values(jobs).filter(j => !['done','error'].includes(j.status));
+  if (!pending.length) { clearInterval(pollTimer); pollTimer = null; return; }
+  for (const job of pending) {
+    try {
+      const r = await fetch(`${API}/status/${job.job_id}`);
+      const d = await r.json();
+      jobs[job.job_id].status   = d.status;
+      jobs[job.job_id].progress = d.progress;
+      if (d.status === 'done')  { log(`${job.env} done`, 'info'); loadResults(job.job_id); }
+      if (d.status === 'error') { log(`${job.env} error: ${d.error}`, 'err'); }
+    } catch {}
+  }
+  renderJobs();
+  checkAPI();
+}
+
+// ── Render jobs ───────────────────────────────────────────────────────────────
+function renderJobs() {
+  const list = document.getElementById('jobList');
+  const arr  = Object.values(jobs).reverse().slice(0,20);
+  if (!arr.length) {
+    list.innerHTML = '<div class="empty"><div class="empty-icon">◻</div>No jobs yet</div>';
+    return;
+  }
+  list.innerHTML = arr.map(j => `
+    <div class="job-item ${j.status}" onclick="loadResults('${j.job_id}')">
+      <div>
+        <div style="color:var(--text);margin-bottom:2px">${j.recogniser} <span style="color:var(--muted)">·</span> ${j.env}</div>
+        <div style="color:var(--muted);font-size:10px">${j.job_id} · ${j.progress||j.status}</div>
+        ${j.status==='running'?'<div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>':''}
+      </div>
+      <span class="badge ${j.status}">${j.status}</span>
+    </div>
+  `).join('');
+}
+
+// ── Load and render results ───────────────────────────────────────────────────
+async function loadResults(job_id) {
+  try {
+    const r = await fetch(`${API}/results/${job_id}`);
+    if (!r.ok) return;
+    const d = await r.json();
+    renderSingleResult(d);
+    addToCompare(d);
+    addVizData(d);  // feed visualisation tabs
+  } catch {}
+}
+
+function renderSingleResult(d) {
+  document.getElementById('singleResults').style.display = 'block';
+
+  const o   = d.overall || {};
+  const acc = ((o.accuracy||0)*100).toFixed(1);
+  const cls = (o.accuracy||0) >= .8 ? 'green' : (o.accuracy||0) >= .5 ? 'teal' : 'orange';
+  document.getElementById('resultsTitle').textContent = `${d.recogniser||''} · ${d.env||''}`;
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card"><div class="stat-label">Accuracy</div><div class="stat-val ${cls}">${acc}%</div></div>
+    <div class="stat-card"><div class="stat-label">Spread</div><div class="stat-val blue">${(o.spread||0).toFixed(2)}</div></div>
+    <div class="stat-card"><div class="stat-label">Problems</div><div class="stat-val teal">${o.n||0}</div></div>
+    <div class="stat-card"><div class="stat-label">Runtime</div><div class="stat-val" style="font-size:16px;padding-top:4px">${(o.runtime_ms||0).toFixed(1)}ms</div></div>
+  `;
+
+  const keys = Object.keys(d.summary||{}).sort((a,b)=>+a-+b);
+  document.getElementById('barChart').innerHTML = keys.map(k => {
+    const a   = (d.summary[k].accuracy||0);
+    const pct = (a*100).toFixed(0);
+    const col = a>=.8?'acc':a>=.5?'mid':'low';
+    return `<div class="bar-row">
+      <div class="bar-label">${k}%</div>
+      <div class="bar-track"><div class="bar-fill ${col}" style="width:${pct}%" data-val="${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('obsCards').innerHTML = keys.map(k => {
+    const a   = d.summary[k].accuracy||0;
+    const col = a>=.8?'var(--success)':a>=.5?'var(--accent)':'var(--warn)';
+    return `<div class="obs-card">
+      <div class="obs-label">${k}% obs</div>
+      <div class="obs-acc" style="color:${col}">${(a*100).toFixed(0)}%</div>
+      <div class="obs-n">n=${d.summary[k].n||0}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── Comparison ────────────────────────────────────────────────────────────────
+function addToCompare(d) {
+  compareData[d.job_id || Date.now()] = d;
+  if (Object.keys(compareData).length >= 2) {
+    document.getElementById('comparePanel').style.display = 'block';
+    renderCompare();
+  }
+  // also refresh multi-domain table
+  renderMultiTable();
+}
+
+function renderCompare() {
+  const keys = ['10','30','50','70','100'];
+  document.getElementById('compareBody').innerHTML =
+    Object.values(compareData).map(d => {
+      const cells = keys.map(k => {
+        const s   = (d.summary||{})[k];
+        const a   = s ? s.accuracy : null;
+        const val = a !== null ? (a*100).toFixed(0)+'%' : '—';
+        const cls = a !== null ? (a>=.8?'acc-high':a>=.5?'acc-mid':'acc-low') : '';
+        return `<td class="${cls}">${val}</td>`;
+      }).join('');
+      const oa  = d.overall?.accuracy||0;
+      const ocls= oa>=.8?'acc-high':oa>=.5?'acc-mid':'acc-low';
+      return `<tr>
+        <td>${d.recogniser||'—'}</td>
+        <td style="color:var(--muted)">${d.env||'—'}</td>
+        ${cells}
+        <td class="${ocls}">${(oa*100).toFixed(1)}%</td>
+        <td style="color:var(--muted)">${d.elapsed_s||0}s</td>
+      </tr>`;
+    }).join('');
+}
+
+function renderMultiTable() {
+  // Show multi-domain table when ≥2 domains with same recogniser
+  const byRec = {};
+  Object.values(compareData).forEach(d => {
+    const k = d.recogniser;
+    if (!byRec[k]) byRec[k] = [];
+    byRec[k].push(d);
+  });
+
+  const maxRec = Object.entries(byRec).sort((a,b)=>b[1].length-a[1].length)[0];
+  if (!maxRec || maxRec[1].length < 2) return;
+
+  document.getElementById('multiResults').style.display = 'block';
+  const rows = maxRec[1];
+  const keys = ['10','30','50','70','100'];
+  document.getElementById('multiTableBody').innerHTML = rows.map(d => {
+    const cells = keys.map(k => {
+      const s = (d.summary||{})[k];
+      const a = s?.accuracy ?? null;
+      const cls = a!==null?(a>=.8?'hi':a>=.5?'md':'lo'):'';
+      return `<td class="${cls}">${a!==null?(a*100).toFixed(0)+'%':'—'}</td>`;
+    }).join('');
+    const oa = d.overall?.accuracy||0;
+    const sp = d.overall?.spread||0;
+    const ocls = oa>=.8?'hi':oa>=.5?'md':'lo';
+    return `<tr><td>${d.env}</td>${cells}<td class="${ocls}">${(oa*100).toFixed(1)}%</td><td style="color:var(--muted)">${sp.toFixed(1)}</td></tr>`;
+  }).join('');
+
+  // bar chart
+  const sorted = [...rows].sort((a,b)=>(b.overall?.accuracy||0)-(a.overall?.accuracy||0));
+  document.getElementById('multiBarChart').innerHTML = sorted.map(d => {
+    const a   = d.overall?.accuracy||0;
+    const pct = (a*100).toFixed(0);
+    const col = a>=.8?'acc':a>=.5?'mid':'low';
+    return `<div class="bar-row">
+      <div class="bar-label" style="width:130px;font-size:9px">${d.env}</div>
+      <div class="bar-track"><div class="bar-fill ${col}" style="width:${Math.max(pct,2)}%" data-val="${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function clearCompare() {
+  compareData = {};
+  document.getElementById('comparePanel').style.display    = 'none';
+  document.getElementById('multiResults').style.display    = 'none';
+  document.getElementById('compareBody').innerHTML = '';
+}
+
+// ── Visualisation engine ──────────────────────────────────────────────────────
+let activeVizTab = 'summary';
+let vizData      = {};    // job_id → result
+
+const VIZ_COLORS = [
+  '#00d4aa','#0088ff','#ff6b35','#a855f7','#f59e0b',
+  '#ec4899','#10b981','#3b82f6','#f97316','#8b5cf6'
+];
+
+const VIZ_HINTS = {
+  line:    'Accuracy vs Observability — replicates Paper 1 Figure. Higher obs = more actions seen.',
+  spread:  'Spread vs Observability — avg number of goals returned. Ideal: spread=1 (unique recognition).',
+  compare: 'All recognisers compared at each observability level.',
+  heatmap: 'Accuracy heatmap — each cell shows accuracy% at that obs level. Green = high.',
+  radar:   'Radar chart — each axis is an obs level. Larger polygon = better recognition overall.',
+};
+
+function setVizTab(mode) {
+  activeVizTab = mode;
+  document.querySelectorAll('[id^=vt-]').forEach(b => {
+    b.classList.toggle('active', b.id === 'vt-'+mode);
+  });
+  const isSummary = mode === 'summary';
+  document.getElementById('tab-summary').style.display = isSummary ? 'block' : 'none';
+  document.getElementById('tab-canvas').style.display  = isSummary ? 'none'  : 'block';
+  if (!isSummary) {
+    document.getElementById('vizHint').textContent = VIZ_HINTS[mode] || '';
+    drawViz();
+  }
+}
+
+function setViz(mode) { setVizTab(mode); }
+
+function addVizData(result) {
+  vizData[result.job_id || Date.now()] = result;
+  if (activeVizTab !== 'summary') drawViz();
+}
+
+function drawViz() {
+  const canvas  = document.getElementById('vizCanvas');
+  if (!canvas) return;
+  const entries = Object.values(vizData);
+  if (!entries.length) return;
+
+  const W = canvas.parentElement.offsetWidth || 680;
+  const H = 300;
+  canvas.width  = W * (devicePixelRatio||1);
+  canvas.height = H * (devicePixelRatio||1);
+  canvas.style.width  = W + 'px';
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(devicePixelRatio||1, devicePixelRatio||1);
+  ctx.fillStyle = '#111820'; ctx.fillRect(0,0,W,H);
+
+  const mode = activeVizTab;
+  if      (mode==='line')    drawLine(ctx, entries, W, H);
+  else if (mode==='spread')  drawSpread(ctx, entries, W, H);
+  else if (mode==='compare') drawCompare(ctx, entries, W, H);
+  else if (mode==='heatmap') drawHeatmap(ctx, entries, W, H);
+  else if (mode==='radar')   drawRadar(ctx, entries, W, H);
+}
+
+function downloadViz() {
+  if (activeVizTab === 'summary') {
+    alert('Switch to a chart tab (Acc vs Obs, Spread, etc.) to download a chart.');
+    return;
+  }
+  const canvas = document.getElementById('vizCanvas');
+  const a = document.createElement('a');
+  a.download = `gr_benchmark_${activeVizTab}_${Date.now()}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+// ── Common helpers ────────────────────────────────────────────────────────────
+const OBS  = [10,30,50,70,100];
+const obsAcc  = (d,k) => ((d.summary||{})[String(k)]?.accuracy || 0)*100;
+const obsSprd = (d,k) => ((d.summary||{})[String(k)]?.spread   || 0);
+const label   = d => ((d.recogniser||d.env||'')).replace('Landmark-','LM-').slice(0,22);
+
+function axes(ctx, W, H, pad, maxY=100, yLabel='Accuracy') {
+  // Y grid + labels
+  ctx.textAlign = 'right'; ctx.font = '9px IBM Plex Mono'; ctx.fillStyle = '#4a5568';
+  for (let i=0;i<=4;i++) {
+    const v = maxY * i/4;
+    const y = pad.t + (H-pad.t-pad.b)*(1-i/4);
+    ctx.strokeStyle='#1e2a38'; ctx.lineWidth=.5;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
+    ctx.fillText(v.toFixed(v<10?1:0)+(yLabel==='Accuracy'?'%':''), pad.l-5, y+3);
+  }
+  // X axis obs labels
+  ctx.textAlign='center'; ctx.fillStyle='#4a5568';
+  OBS.forEach((o,i) => {
+    const x = pad.l + (i/(OBS.length-1))*(W-pad.l-pad.r);
+    ctx.fillText(o+'%', x, H-pad.b+14);
+  });
+  ctx.fillText('Observability →', W/2, H-4);
+}
+
+function legend(ctx, entries, W, topY) {
+  let x = 14;
+  entries.forEach((d,i) => {
+    const col = VIZ_COLORS[i % VIZ_COLORS.length];
+    const lbl = label(d);
+    ctx.fillStyle=col; ctx.fillRect(x,topY,8,8);
+    ctx.fillStyle='#c9d1d9'; ctx.font='9px IBM Plex Mono'; ctx.textAlign='left';
+    ctx.fillText(lbl, x+11, topY+7);
+    x += ctx.measureText(lbl).width + 24;
+    if (x > W-80) { x=14; topY+=14; }
+  });
+}
+
+// ── 1. Accuracy vs Observability (Paper 1 style) ──────────────────────────────
+function drawLine(ctx, entries, W, H) {
+  const pad = {l:42,r:16,t:28,b:44};
+  const cW  = W-pad.l-pad.r, cH = H-pad.t-pad.b;
+  axes(ctx, W, H, pad);
+
+  entries.forEach((d,di) => {
+    const col = VIZ_COLORS[di % VIZ_COLORS.length];
+    // Shaded area under line
+    ctx.beginPath();
+    OBS.forEach((o,i) => {
+      const x = pad.l + (i/(OBS.length-1))*cW;
+      const y = pad.t + cH*(1-obsAcc(d,o)/100);
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    });
+    ctx.lineTo(pad.l+cW, pad.t+cH); ctx.lineTo(pad.l, pad.t+cH);
+    ctx.closePath(); ctx.fillStyle=col+'18'; ctx.fill();
+
+    // Line
+    ctx.beginPath(); ctx.strokeStyle=col; ctx.lineWidth=2;
+    ctx.shadowColor=col; ctx.shadowBlur=6;
+    OBS.forEach((o,i) => {
+      const x = pad.l + (i/(OBS.length-1))*cW;
+      const y = pad.t + cH*(1-obsAcc(d,o)/100);
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    });
+    ctx.stroke(); ctx.shadowBlur=0;
+
+    // Dots + values
+    OBS.forEach((o,i) => {
+      const v = obsAcc(d,o);
+      const x = pad.l + (i/(OBS.length-1))*cW;
+      const y = pad.t + cH*(1-v/100);
+      ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+      ctx.fillStyle=col; ctx.fill();
+      ctx.fillStyle='#fff'; ctx.font='bold 8px IBM Plex Mono'; ctx.textAlign='center';
+      ctx.fillText(v.toFixed(0)+'%', x, y-9);
+    });
+  });
+  legend(ctx, entries, W, pad.t);
+}
+
+// ── 2. Spread vs Observability ────────────────────────────────────────────────
+function drawSpread(ctx, entries, W, H) {
+  const pad = {l:42,r:16,t:28,b:44};
+  const cW  = W-pad.l-pad.r, cH = H-pad.t-pad.b;
+  const maxS = Math.max(...entries.flatMap(d => OBS.map(o=>obsSprd(d,o))), 1, 4);
+  axes(ctx, W, H, pad, maxS, 'Spread');
+
+  // Reference line at spread=1 (ideal)
+  const y1 = pad.t + cH*(1-1/maxS);
+  ctx.strokeStyle='#4a556844'; ctx.lineWidth=1; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(pad.l,y1); ctx.lineTo(W-pad.r,y1); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#4a5568'; ctx.font='8px IBM Plex Mono'; ctx.textAlign='left';
+  ctx.fillText('ideal (1)', W-pad.r+2, y1+3);
+
+  entries.forEach((d,di) => {
+    const col = VIZ_COLORS[di % VIZ_COLORS.length];
+    ctx.beginPath(); ctx.strokeStyle=col; ctx.lineWidth=2;
+    OBS.forEach((o,i) => {
+      const x = pad.l + (i/(OBS.length-1))*cW;
+      const y = pad.t + cH*(1-obsSprd(d,o)/maxS);
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+    OBS.forEach((o,i) => {
+      const sp = obsSprd(d,o);
+      const x  = pad.l + (i/(OBS.length-1))*cW;
+      const y  = pad.t + cH*(1-sp/maxS);
+      ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+      ctx.fillStyle=col; ctx.fill();
+      ctx.fillStyle='#fff'; ctx.font='bold 8px IBM Plex Mono'; ctx.textAlign='center';
+      ctx.fillText(sp.toFixed(1), x, y-9);
+    });
+  });
+  legend(ctx, entries, W, pad.t);
+}
+
+// ── 3. Compare — grouped bars at each obs level ───────────────────────────────
+function drawCompare(ctx, entries, W, H) {
+  const pad  = {l:42,r:16,t:28,b:44};
+  const cW   = W-pad.l-pad.r, cH = H-pad.t-pad.b;
+  axes(ctx, W, H, pad);
+  const n    = entries.length;
+  const gW   = cW / OBS.length;
+  const bW   = Math.min(gW*0.8/n, 28);
+
+  OBS.forEach((o,gi) => {
+    const gx = pad.l + gi*gW + gW/2;
+    entries.forEach((d,di) => {
+      const v   = obsAcc(d,o);
+      const col = VIZ_COLORS[di % VIZ_COLORS.length];
+      const x   = gx + (di - (n-1)/2)*(bW+2);
+      const bH  = cH*(v/100);
+      const grad= ctx.createLinearGradient(0,pad.t+cH-bH,0,pad.t+cH);
+      grad.addColorStop(0,col); grad.addColorStop(1,col+'44');
+      ctx.fillStyle=grad;
+      ctx.fillRect(x-bW/2, pad.t+cH-bH, bW, bH);
+      if (v>5) {
+        ctx.fillStyle='#fff'; ctx.font='bold 7px IBM Plex Mono'; ctx.textAlign='center';
+        ctx.fillText(v.toFixed(0), x, pad.t+cH-bH-3);
+      }
+    });
+  });
+  legend(ctx, entries, W, pad.t);
+}
+
+// ── 4. Heatmap ────────────────────────────────────────────────────────────────
+function drawHeatmap(ctx, entries, W, H) {
+  const pad  = {l:130,r:16,t:28,b:16};
+  const rows = entries.length, cols = OBS.length;
+  const cW   = W-pad.l-pad.r, cH = H-pad.t-pad.b;
+  const cw   = cW/cols, ch = cH/rows;
+
+  OBS.forEach((o,i) => {
+    ctx.fillStyle='#4a5568'; ctx.font='9px IBM Plex Mono'; ctx.textAlign='center';
+    ctx.fillText(o+'%', pad.l+i*cw+cw/2, pad.t-8);
+  });
+
+  entries.forEach((d,ri) => {
+    ctx.fillStyle='#c9d1d9'; ctx.font='9px IBM Plex Mono'; ctx.textAlign='right';
+    ctx.fillText(label(d), pad.l-6, pad.t+ri*ch+ch/2+3);
+    OBS.forEach((o,ci) => {
+      const a = obsAcc(d,o)/100;
+      // teal gradient: 0=dark, 1=bright teal
+      const r2 = Math.round(0);
+      const g2 = Math.round(a*212);
+      const b2 = Math.round(a>=0.5?(a-0.5)*2*80+130:a*2*130);
+      ctx.fillStyle=`rgb(${r2},${g2},${b2})`;
+      ctx.fillRect(pad.l+ci*cw+1, pad.t+ri*ch+1, cw-2, ch-2);
+      ctx.fillStyle=a>0.45?'#000':'#888';
+      ctx.font='bold 11px IBM Plex Mono'; ctx.textAlign='center';
+      ctx.fillText((a*100).toFixed(0)+'%', pad.l+ci*cw+cw/2, pad.t+ri*ch+ch/2+4);
+    });
+  });
+}
+
+// ── 5. Radar ──────────────────────────────────────────────────────────────────
+function drawRadar(ctx, entries, W, H) {
+  const cx=W/2, cy=H/2, R=Math.min(W,H)/2-55, n=OBS.length;
+  [.25,.5,.75,1].forEach(f => {
+    ctx.beginPath(); ctx.strokeStyle='#1e2a38'; ctx.lineWidth=.5;
+    OBS.forEach((o,i) => {
+      const ang=(i/n)*Math.PI*2-Math.PI/2;
+      const x=cx+Math.cos(ang)*R*f, y=cy+Math.sin(ang)*R*f;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.closePath(); ctx.stroke();
+    ctx.fillStyle='#4a5568'; ctx.font='8px IBM Plex Mono'; ctx.textAlign='center';
+    ctx.fillText((f*100).toFixed(0)+'%', cx+4, cy-R*f+3);
+  });
+  OBS.forEach((o,i) => {
+    const ang=(i/n)*Math.PI*2-Math.PI/2;
+    ctx.beginPath(); ctx.strokeStyle='#1e2a38'; ctx.lineWidth=.5;
+    ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(ang)*(R+4), cy+Math.sin(ang)*(R+4)); ctx.stroke();
+    ctx.fillStyle='#4a5568'; ctx.font='9px IBM Plex Mono'; ctx.textAlign='center';
+    ctx.fillText(o+'%', cx+Math.cos(ang)*(R+16), cy+Math.sin(ang)*(R+16)+3);
+  });
+  entries.forEach((d,di) => {
+    const col=VIZ_COLORS[di%VIZ_COLORS.length];
+    ctx.beginPath();
+    OBS.forEach((o,i) => {
+      const a=obsAcc(d,o)/100, ang=(i/n)*Math.PI*2-Math.PI/2;
+      const x=cx+Math.cos(ang)*R*a, y=cy+Math.sin(ang)*R*a;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+    ctx.fillStyle=col+'25'; ctx.fill();
+    ctx.strokeStyle=col; ctx.lineWidth=2; ctx.stroke();
+  });
+  legend(ctx, entries, W, 8);
+}
+
+window.addEventListener('resize', () => {
+  if (activeVizTab!=='summary' && Object.keys(vizData).length) drawViz();
+});
+
+</script>
+</body>
+</html>

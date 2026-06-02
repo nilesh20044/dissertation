@@ -1,0 +1,6 @@
+domain,method,obs_level,accuracy,spread,n
+campus,JAR-hgc,10,0.8,1.0,5
+campus,JAR-hgc,30,0.8,1.0,5
+campus,JAR-hgc,50,1.0,1.2,5
+campus,JAR-hgc,70,1.0,1.0,5
+campus,JAR-hgc,100,1.0,1.0,5

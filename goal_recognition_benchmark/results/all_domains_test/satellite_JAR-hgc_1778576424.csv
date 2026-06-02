@@ -1,0 +1,6 @@
+domain,method,obs_level,accuracy,spread,n
+satellite,JAR-hgc,10,0.4,1.0,5
+satellite,JAR-hgc,30,0.6,1.0,5
+satellite,JAR-hgc,50,0.8,1.2,5
+satellite,JAR-hgc,70,1.0,1.0,5
+satellite,JAR-hgc,100,1.0,1.2,5

@@ -1,0 +1,4 @@
+recogniser,accuracy,spread,runtime_ms,n_episodes
+GRAQL-maxutil,1.0,1.8,0.071,450
+Landmark-hgc,0.613,1.0,0.834,450
+Landmark-huniq,0.613,1.0,1.309,450

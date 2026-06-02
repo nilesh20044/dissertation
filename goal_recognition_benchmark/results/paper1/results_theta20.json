@@ -1,0 +1,796 @@
+{
+  "theta": 0.2,
+  "results": {
+    "GridOpen": {
+      "hgc": {
+        "0.1": {
+          "correct": 50,
+          "total": 50,
+          "spread": 2.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 13,
+          "total": 50,
+          "spread": 1.06,
+          "avg_rt_ms": 0.2,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 24,
+          "total": 50,
+          "spread": 1.06,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 4.0
+        },
+        "0.7": {
+          "correct": 39,
+          "total": 50,
+          "spread": 1.64,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 6.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 2.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 8.0
+        }
+      },
+      "huniq": {
+        "0.1": {
+          "correct": 0,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 8,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 23,
+          "total": 50,
+          "spread": 1.06,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 4.0
+        },
+        "0.7": {
+          "correct": 34,
+          "total": 50,
+          "spread": 1.58,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 6.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 2.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 8.0
+        }
+      },
+      "filter": {
+        "0.1": {
+          "correct": 50,
+          "total": 50,
+          "spread": 2.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 24,
+          "total": 50,
+          "spread": 1.06,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 20,
+          "total": 50,
+          "spread": 1.02,
+          "avg_rt_ms": 0.3,
+          "avg_obs": 4.0
+        },
+        "0.7": {
+          "correct": 35,
+          "total": 50,
+          "spread": 1.62,
+          "avg_rt_ms": 0.2,
+          "avg_obs": 6.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 2.0,
+          "avg_rt_ms": 0.2,
+          "avg_obs": 8.0
+        }
+      }
+    },
+    "GridMaze": {
+      "hgc": {
+        "0.1": {
+          "correct": 0,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 12,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 15,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 4.0
+        },
+        "0.7": {
+          "correct": 36,
+          "total": 50,
+          "spread": 1.58,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 6.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 2.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 8.0
+        }
+      },
+      "huniq": {
+        "0.1": {
+          "correct": 0,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 10,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.2,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 23,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 4.0
+        },
+        "0.7": {
+          "correct": 25,
+          "total": 50,
+          "spread": 1.4,
+          "avg_rt_ms": 0.2,
+          "avg_obs": 6.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 2.0,
+          "avg_rt_ms": 0.2,
+          "avg_obs": 8.0
+        }
+      },
+      "filter": {
+        "0.1": {
+          "correct": 0,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 17,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 9,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 4.0
+        },
+        "0.7": {
+          "correct": 25,
+          "total": 50,
+          "spread": 1.42,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 6.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 2.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 8.0
+        }
+      }
+    },
+    "BlocksWorld": {
+      "hgc": {
+        "0.1": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.5": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.7": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 2.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 2.0
+        }
+      },
+      "huniq": {
+        "0.1": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.5": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.7": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 2.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 2.0
+        }
+      },
+      "filter": {
+        "0.1": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.5": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.7": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 2.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 2.0
+        }
+      }
+    },
+    "Hanoi": {
+      "hgc": {
+        "0.1": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 4.0
+        },
+        "0.7": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 5.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 7.0
+        }
+      },
+      "huniq": {
+        "0.1": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 4.0
+        },
+        "0.7": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 5.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 7.0
+        }
+      },
+      "filter": {
+        "0.1": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 4.0
+        },
+        "0.7": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 5.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 7.0
+        }
+      }
+    },
+    "FourRooms": {
+      "hgc": {
+        "0.1": {
+          "correct": 0,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.3,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 10,
+          "total": 50,
+          "spread": 1.22,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 26,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 5.0
+        },
+        "0.7": {
+          "correct": 45,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 7.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 10.0
+        }
+      },
+      "huniq": {
+        "0.1": {
+          "correct": 0,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.3,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 31,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 45,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 5.0
+        },
+        "0.7": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 7.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 10.0
+        }
+      },
+      "filter": {
+        "0.1": {
+          "correct": 0,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.3,
+          "avg_obs": 1.0
+        },
+        "0.3": {
+          "correct": 10,
+          "total": 50,
+          "spread": 1.18,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 3.0
+        },
+        "0.5": {
+          "correct": 31,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 5.0
+        },
+        "0.7": {
+          "correct": 45,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.0,
+          "avg_obs": 7.0
+        },
+        "1.0": {
+          "correct": 50,
+          "total": 50,
+          "spread": 1.0,
+          "avg_rt_ms": 0.1,
+          "avg_obs": 10.0
+        }
+      }
+    },
+    "PDDL-blocks-world": {
+      "hgc": {
+        "0.1": {
+          "correct": 16,
+          "total": 20,
+          "spread": 10.4,
+          "avg_rt_ms": 680.4,
+          "avg_obs": 1.1
+        },
+        "0.3": {
+          "correct": 17,
+          "total": 20,
+          "spread": 6.9,
+          "avg_rt_ms": 730.8,
+          "avg_obs": 2.8
+        },
+        "0.5": {
+          "correct": 20,
+          "total": 20,
+          "spread": 4.8,
+          "avg_rt_ms": 710.4,
+          "avg_obs": 4.2
+        },
+        "0.7": {
+          "correct": 20,
+          "total": 20,
+          "spread": 5.3,
+          "avg_rt_ms": 810.1,
+          "avg_obs": 6.2
+        },
+        "1.0": {
+          "correct": 20,
+          "total": 20,
+          "spread": 2.55,
+          "avg_rt_ms": 855.6,
+          "avg_obs": 8.0
+        }
+      },
+      "huniq": {
+        "0.1": {
+          "correct": 8,
+          "total": 20,
+          "spread": 4.7,
+          "avg_rt_ms": 940.3,
+          "avg_obs": 1.1
+        },
+        "0.3": {
+          "correct": 12,
+          "total": 20,
+          "spread": 3.5,
+          "avg_rt_ms": 891.3,
+          "avg_obs": 2.8
+        },
+        "0.5": {
+          "correct": 17,
+          "total": 20,
+          "spread": 3.65,
+          "avg_rt_ms": 883.3,
+          "avg_obs": 4.2
+        },
+        "0.7": {
+          "correct": 18,
+          "total": 20,
+          "spread": 2.65,
+          "avg_rt_ms": 1008.1,
+          "avg_obs": 6.2
+        },
+        "1.0": {
+          "correct": 20,
+          "total": 20,
+          "spread": 1.85,
+          "avg_rt_ms": 1002.1,
+          "avg_obs": 8.0
+        }
+      },
+      "filter": {
+        "0.1": {
+          "correct": 16,
+          "total": 20,
+          "spread": 10.25,
+          "avg_rt_ms": 877.6,
+          "avg_obs": 1.1
+        },
+        "0.3": {
+          "correct": 17,
+          "total": 20,
+          "spread": 6.8,
+          "avg_rt_ms": 994.2,
+          "avg_obs": 2.8
+        },
+        "0.5": {
+          "correct": 20,
+          "total": 20,
+          "spread": 4.4,
+          "avg_rt_ms": 838.3,
+          "avg_obs": 4.2
+        },
+        "0.7": {
+          "correct": 20,
+          "total": 20,
+          "spread": 4.8,
+          "avg_rt_ms": 780.6,
+          "avg_obs": 6.2
+        },
+        "1.0": {
+          "correct": 20,
+          "total": 20,
+          "spread": 2.45,
+          "avg_rt_ms": 891.2,
+          "avg_obs": 8.0
+        }
+      }
+    },
+    "PDDL-ferry": {
+      "hgc": {
+        "0.1": {
+          "correct": 20,
+          "total": 20,
+          "spread": 6.95,
+          "avg_rt_ms": 622.9,
+          "avg_obs": 2.7
+        },
+        "0.3": {
+          "correct": 20,
+          "total": 20,
+          "spread": 6.05,
+          "avg_rt_ms": 616.9,
+          "avg_obs": 7.3
+        },
+        "0.5": {
+          "correct": 20,
+          "total": 20,
+          "spread": 3.5,
+          "avg_rt_ms": 567.8,
+          "avg_obs": 11.9
+        },
+        "0.7": {
+          "correct": 20,
+          "total": 20,
+          "spread": 1.9,
+          "avg_rt_ms": 592.7,
+          "avg_obs": 16.6
+        },
+        "1.0": {
+          "correct": 20,
+          "total": 20,
+          "spread": 1.0,
+          "avg_rt_ms": 773.1,
+          "avg_obs": 22.4
+        }
+      },
+      "huniq": {
+        "0.1": {
+          "correct": 20,
+          "total": 20,
+          "spread": 5.7,
+          "avg_rt_ms": 697.3,
+          "avg_obs": 2.7
+        },
+        "0.3": {
+          "correct": 20,
+          "total": 20,
+          "spread": 3.85,
+          "avg_rt_ms": 744.1,
+          "avg_obs": 7.3
+        },
+        "0.5": {
+          "correct": 20,
+          "total": 20,
+          "spread": 2.5,
+          "avg_rt_ms": 825.4,
+          "avg_obs": 11.9
+        },
+        "0.7": {
+          "correct": 20,
+          "total": 20,
+          "spread": 1.5,
+          "avg_rt_ms": 824.9,
+          "avg_obs": 16.6
+        },
+        "1.0": {
+          "correct": 20,
+          "total": 20,
+          "spread": 1.0,
+          "avg_rt_ms": 892.4,
+          "avg_obs": 22.4
+        }
+      },
+      "filter": {
+        "0.1": {
+          "correct": 20,
+          "total": 20,
+          "spread": 6.95,
+          "avg_rt_ms": 632.7,
+          "avg_obs": 2.7
+        },
+        "0.3": {
+          "correct": 20,
+          "total": 20,
+          "spread": 6.15,
+          "avg_rt_ms": 666.4,
+          "avg_obs": 7.3
+        },
+        "0.5": {
+          "correct": 20,
+          "total": 20,
+          "spread": 3.75,
+          "avg_rt_ms": 805.8,
+          "avg_obs": 11.9
+        },
+        "0.7": {
+          "correct": 20,
+          "total": 20,
+          "spread": 2.0,
+          "avg_rt_ms": 660.6,
+          "avg_obs": 16.6
+        },
+        "1.0": {
+          "correct": 20,
+          "total": 20,
+          "spread": 1.2,
+          "avg_rt_ms": 728.4,
+          "avg_obs": 22.4
+        }
+      }
+    }
+  }
+}

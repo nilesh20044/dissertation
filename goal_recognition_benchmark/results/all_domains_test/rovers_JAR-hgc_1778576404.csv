@@ -1,0 +1,6 @@
+domain,method,obs_level,accuracy,spread,n
+rovers,JAR-hgc,10,0.0,1.0,5
+rovers,JAR-hgc,30,0.8,1.6,5
+rovers,JAR-hgc,50,0.6,1.6,5
+rovers,JAR-hgc,70,1.0,1.0,5
+rovers,JAR-hgc,100,1.0,1.0,5

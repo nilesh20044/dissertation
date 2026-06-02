@@ -1,0 +1,8 @@
+recogniser,accuracy,spread,runtime_ms,n_episodes
+GRAQL-divpoint,0.522,0.867,0.876,450
+GRAQL-draco,0.713,0.867,0.535,450
+GRAQL-kl,0.547,0.867,0.591,450
+GRAQL-maxutil,0.744,0.867,0.462,450
+Landmark-hgc,0.536,1.042,0.201,450
+Landmark-huniq,0.76,1.0,0.226,450
+Random,0.233,1.0,0.023,450

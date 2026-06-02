@@ -1,0 +1,6 @@
+domain,method,obs_level,accuracy,spread,n
+Blocks,JAR-hgc,10,0.5,1.2,20
+Blocks,JAR-hgc,30,0.6,1.2,20
+Blocks,JAR-hgc,50,0.65,1.1,20
+Blocks,JAR-hgc,70,0.85,1.15,20
+Blocks,JAR-hgc,100,1.0,1.25,20

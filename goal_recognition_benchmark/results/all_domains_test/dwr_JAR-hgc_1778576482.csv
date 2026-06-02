@@ -1,0 +1,6 @@
+domain,method,obs_level,accuracy,spread,n
+dwr,JAR-hgc,10,0.4,1.0,5
+dwr,JAR-hgc,30,0.8,1.0,5
+dwr,JAR-hgc,50,0.8,1.0,5
+dwr,JAR-hgc,70,1.0,1.0,5
+dwr,JAR-hgc,100,1.0,1.0,5
