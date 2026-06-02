@@ -1,0 +1,10 @@
+# Byte-compiled / optimized / DLL files
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+results/raw/
+*.egg-info/
+.DS_Store
+*.ipynb_checkpoints

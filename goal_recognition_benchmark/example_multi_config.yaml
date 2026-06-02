@@ -1,0 +1,30 @@
+# Multiple experiments — compare extractors
+experiments:
+  - name: "Blocks hgc BFS"
+    domain: Blocks
+    recogniser: Landmark
+    extractor: BFS
+    mode: hgc
+    episodes: 100
+    obs_levels: [10, 30, 50, 70, 100]
+    out: results/extractor_comparison/
+
+  - name: "Blocks hgc RPG"
+    domain: Blocks
+    recogniser: Landmark
+    extractor: RPG
+    mode: hgc
+    episodes: 100
+    obs_levels: [10, 30, 50, 70, 100]
+    out: results/extractor_comparison/
+
+  - name: "Blocks hgc JAR"
+    domain: Blocks
+    recogniser: Landmark
+    extractor: JAR
+    mode: hgc
+    jar_path: goalrecognizer1.2.jar
+    pddl_dataset: graql_aaai/goal-plan-recognition-dataset
+    max_per_obs: 20
+    obs_levels: [10, 30, 50, 70, 100]
+    out: results/extractor_comparison/

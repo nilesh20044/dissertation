@@ -1,0 +1,19 @@
+# Example experiment YAML config file
+# Usage: gr-benchmark run --config experiment.yaml
+
+# ── Single experiment ────────────────────────────────────────────────────────
+experiment:
+  name: "Paper 1 replication — Blocks hgc RPG"
+  domain: Blocks
+  recogniser: Landmark
+  extractor: RPG          # BFS | RPG | JAR
+  mode: hgc               # hgc | huniq | filter
+  threshold: 0.0
+  episodes: 100
+  obs_levels: [10, 30, 50, 70, 100]
+  noise_rates: [0.0]
+  seeds: [42]
+  jar_path: goalrecognizer1.2.jar
+  out: results/paper1/
+  plots: true
+  plot_formats: [png, svg]
